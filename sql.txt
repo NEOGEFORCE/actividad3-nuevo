@@ -1,0 +1,39 @@
+SELECT * FROM products ORDER BY unit_price DESC LIMIT 1;
+
+SELECT * FROM products WHERE unit_price=(SELECT MAX(unit_price) FROM products);
+
+
+SELECT product_name, unit_price
+FROM products
+WHERE unit_price = (
+    SELECT MAX(unit_price) 
+    FROM products
+);
+
+SELECT 
+    product_name,
+    unit_price,
+    (SELECT AVG(unit_price) FROM products) AS avg_price
+FROM products;
+
+
+SELECT product_name, unit_price, category_id
+FROM products
+WHERE category_id = 1
+  AND unit_price = (
+      SELECT MAX(unit_price)
+      FROM products
+      WHERE category_id = 1
+  );
+
+
+SELECT product_name, unit_price, category_id
+FROM products
+WHERE category_id = 1
+  AND unit_price = (
+      SELECT MAX(unit_price)
+      FROM products
+      WHERE category_id = 1
+  );
+
+select * from products;
